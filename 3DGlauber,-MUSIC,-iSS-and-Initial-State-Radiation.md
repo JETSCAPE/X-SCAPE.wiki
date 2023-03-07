@@ -1,4 +1,4 @@
-The new X-SCAPE will include four modules: 
+The new X-SCAPE will include four new modules: 
 - `iMatter` for the initial state radiation (ISR) of the hard partons
 - `3DGlauber` for modeling the initial energy profile of the bulk medium
 - `MUSIC` for modeling hydrodynamic evolution of the bulk medium
