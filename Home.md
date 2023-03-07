@@ -4,7 +4,7 @@
 
 Please see the [Installation](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation) page for instructions on installing JETSCAPE/X-SCAPE.
 
-X-SCAPE, similar to JETSCAPE, is a modular task based framework. Unlike JETSCAPE it is not limited to A-A or p-p collisions from top RHIC to LHC energies. When complete, X-SCAPE will be able to handle A-A collisions from AGS upto top LHC energies, along with the explorations of smaller systems created in p-p, p-A (for more details see [3DGlauber](https://github.com/JETSCAPE/X-SCAPE/wiki/3DGlauber,-MUSIC,-iSS-and-Initial-State-Radiation)), and even e-A at a wide range of energies. 
+X-SCAPE, similar to JETSCAPE, is a modular task based framework. Unlike JETSCAPE it is not limited to A-A or p-p collisions from top RHIC to LHC energies. When complete, X-SCAPE will be able to handle A-A collisions from AGS upto top LHC energies, along with explorations of smaller systems created in p-p, p-A (for more details see [3DGlauber](https://github.com/JETSCAPE/X-SCAPE/wiki/3DGlauber,-MUSIC,-iSS-and-Initial-State-Radiation)), and even e-A at a wide range of energies. 
 
 Each of these tasks can be done using a user defined method e.g. energy loss of a hard parton can be carried out using the MATTER, MARTINI, LBT or AdS/CFT module, or any combination thereof, or any user defined method.
 
