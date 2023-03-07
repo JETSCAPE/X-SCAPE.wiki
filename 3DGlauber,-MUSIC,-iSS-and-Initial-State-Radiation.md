@@ -28,4 +28,4 @@ cmake .. -DCMAKE_CXX_STANDARD=14 -DUSE_3DGlauber=ON -DUSE_MUSIC=ON -DUSE_ISS=ON
 make -j4   # Builds using 4 cores; adapt as appropriate
 ```
 
-After using 3DGlauber, iMATTER, MUSIC and iSS support to compile XSCAPE, one can use `./PythiaIsrMUSIC` (in the build directory) to `iMatter`, `3DGlauber`, `MUSIC` and `iSS` which uses the xml user file `config/jetscape_user_iMATTERMCGlauberMUSIC.xml`
+After using `3DGlauber`, `iMATTER`, `MUSIC` and `iSS` support to compile XSCAPE, one can use `./PythiaIsrMUSIC` (in the build directory) to `iMatter`, `3DGlauber`, `MUSIC` and `iSS` which uses the xml user file `config/jetscape_user_iMATTERMCGlauberMUSIC.xml`
