@@ -1,4 +1,4 @@
-# Using JETSCAPE in a Singularity Container
+# Using X-SCAPE in a Singularity Container
 
 ### Install Singularity
 
@@ -20,13 +20,13 @@ To check that Singularity was installed, check the version number with the follo
 singularity --version
 ```
 
-### Install JETSCAPE in a Singularity Container
+### Install X-SCAPE in a Singularity Container
 
-Create a Singularity container of JETSCAPE built from the Docker container available on Docker Hub.  Note that tags and container version numbers on Docker Hub (such as **stable** or **v1.4**) do not correspond to tags and version numbers of JETSCAPE.  The versioning on Docker Hub is different.  In most cases, use the **stable** version of the container.
+Create a Singularity container of X-SCAPE built from the Docker container available on Docker Hub.  Note that tags and container version numbers on Docker Hub (such as **stable** or **v1.4**) do not correspond to tags and version numbers of X-SCAPE.  The versioning on Docker Hub is different.  In most cases, use the **stable** version of the container.
 
-Using the --sandbox flag creates the JETSCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
+Using the --sandbox flag creates the X-SCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
 
-This command creates the Singularity container with the required software prerequisites to run JETSCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
+This command creates the Singularity container with the required software prerequisites to run X-SCAPE.  If you have administrative privileges, using **sudo** is preferred.  Building without **sudo** is possible, but might not work on some older kernels.
 
 ```
 sudo singularity build --sandbox jetbox docker://jetscape/base:stable
@@ -37,24 +37,24 @@ Shell into the newly built container.  $HOME is mounted by default.  If you have
 sudo singularity shell --writable jetbox
 ```
 
-Create a directory called myJETSCAPE. You can create any directory name you prefer.  CD into the new directory and clone JETSCAPE.
+Create a directory called myX-SCAPE. You can create any directory name you prefer.  CD into the new directory and clone X-SCAPE.
 ```
-mkdir /myJETSCAPE
-cd myJETSCAPE
-git clone https://github.com/JETSCAPE/JETSCAPE.git
+mkdir /myX-SCAPE
+cd myX-SCAPE
+git clone https://github.com/JETSCAPE/X-SCAPE.git
 ```
 
-CD into the cloned repository.  Create a directory called build.  CD into the build directory and build JETSCAPE. Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
+CD into the cloned repository.  Create a directory called build.  CD into the build directory and build X-SCAPE. Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
 
 ```
-cd JETSCAPE
+cd X-SCAPE
 mkdir build
 cd build
 cmake .. -DCMAKE_CXX_STANDARD=14
 make -j4    # Builds using 4 cores; adapt as appropriate
 ```
 
-Without leaving the interactive Singularity container, run JETSCAPE passing in the *jetscape_user_PP19.xml* file from the config directory to test the installation.
+Without leaving the interactive Singularity container, run X-SCAPE passing in the *jetscape_user_PP19.xml* file from the config directory to test the installation.
 
 ```
 ./runJetscape ../config/jetscape_user_PP19.xml
