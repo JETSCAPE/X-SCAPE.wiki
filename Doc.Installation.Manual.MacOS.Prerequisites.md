@@ -40,4 +40,4 @@ You may have some of the following packages already installed on your system.
 
 ***
 
-If you encounter any problems, please post an [Issue](https://github.com/JETSCAPE/JETSCAPE/issues).
+If you encounter any problems, please post an [Issue](https://github.com/JETSCAPE/X-SCAPE/issues).
