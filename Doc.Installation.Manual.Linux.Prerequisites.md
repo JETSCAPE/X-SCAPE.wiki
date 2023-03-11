@@ -60,11 +60,11 @@ You may have some of the following packages already installed on your system.
 
 5. Set environmental variables (e.g. in your .bashrc) for cmake to know where things are (needed for SMASH)
     
-    First, set an environmental variable for your X-SCAPE location: `export X-SCAPE_DIR="/path/to/X-SCAPE"`
+    First, set an environmental variable for your X-SCAPE location: `export JETSCAPE_DIR="/path/to/JETSCAPE"`
     Then, set the following:
 
     ```
-    export SMASH_DIR="${X-SCAPE_DIR}/external_packages/smash/smash_code"
+    export SMASH_DIR="${JETSCAPE_DIR}/external_packages/smash/smash_code"
     export EIGEN3_ROOT="/usr/include/eigen3"
     export PYTHIA8DIR="/usr/local/"
     export PYTHIA8="/usr/local/"
