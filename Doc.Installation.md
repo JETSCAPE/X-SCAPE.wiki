@@ -6,11 +6,11 @@ Singularity and Docker both provide a container environment in which X-SCAPE can
 
 ### Instructions to Install and Run X-SCAPE Using Docker
 
-We recommend to [install X-SCAPE](hhttps://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation.Docker) and its pre-requisites using Docker.
+We recommend to [install X-SCAPE](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation.Docker) and its pre-requisites using Docker.
 
 ### Instructions to Install and Run X-SCAPE Using Singularity
 
-Another option is to [install X-SCAPE](https://github.com/X-SCAPE/X-SCAPE/wiki/Doc.Installation.Singularity.Local) and its pre-requisites using Singularity.
+Another option is to [install X-SCAPE](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation.Singularity.Local) and its pre-requisites using Singularity.
 
 ### Instructions to Install and Run X-SCAPE Using Singularity on HPC Grid Accounts
 
