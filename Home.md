@@ -2,7 +2,7 @@
 
 ### X-SCAPE is the second project of the JETSCAPE collaboration, and represents a major upgrade of the JETSCAPE framework. 
 
-Please see the [Installation](https://github.com/JETSCAPE/JETSCAPE/wiki/Doc.Installation) page for instructions on installing JETSCAPE/X-SCAPE.
+Please see the [Installation](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation) page for instructions on installing JETSCAPE/X-SCAPE.
 
 X-SCAPE, similar to JETSCAPE, is a modular task based framework. Unlike JETSCAPE it is not limited to A-A or p-p collisions from top RHIC to LHC energies. When complete, X-SCAPE will be able to handle A-A collisions from AGS upto top LHC energies, along with explorations of smaller systems created in p-p, p-A (for more details see [3DGlauber](https://github.com/JETSCAPE/X-SCAPE/wiki/3DGlauber,-MUSIC,-iSS-and-Initial-State-Radiation)), and even e-A at a wide range of energies. 
 
