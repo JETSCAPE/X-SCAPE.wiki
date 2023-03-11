@@ -1,13 +1,13 @@
-# Example Use-Case for Running HPC Batch Jobs with JETSCAPE and Singularity
+# Example Use-Case for Running HPC Batch Jobs with X-SCAPE and Singularity
 
-While it's possible to run JETSCAPE as an interactive job, users might find it more efficient to write job scripts to submit to the scheduler.  Multiple jobs can be submitted and executed without having to remain logged in to an interactive shell.
+While it's possible to run X-SCAPE as an interactive job, users might find it more efficient to write job scripts to submit to the scheduler.  Multiple jobs can be submitted and executed without having to remain logged in to an interactive shell.
 
 This wiki page demonstrates a simple use-case that can be adapted according to your project's needs.
 
-In this example, we will work with three files:  1) JETSCAPE's user XML file, 2) a Bash script, and 3) a job script.
+In this example, we will work with three files:  1) X-SCAPE's user XML file, 2) a Bash script, and 3) a job script.
 
-### Modifying JETSCAPE's User XML File
-Shown here is the *jetscape_user_PP19.xml* file provided in the config folder of the JETSCAPE installation.  Modify the \<outputFilename> tag to include a path to where your generated data will be written.  Replace *your_user_id* with your user id.  *testOutputReplace* is a specific string of text we will search for in the subsequent bash script.   
+### Modifying X-SCAPE's User XML File
+Shown here is the *jetscape_user_PP19.xml* file provided in the config folder of the X-SCAPE installation.  Modify the \<outputFilename> tag to include a path to where your generated data will be written.  Replace *your_user_id* with your user id.  *testOutputReplace* is a specific string of text we will search for in the subsequent bash script.   
 
 ```
 <?xml version="1.0"?>
