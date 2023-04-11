@@ -20,7 +20,7 @@ These [installation instructions](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.I
 Different HPC systems have their own unique features and usability requirements.  This [example use-case](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Singularity.Usecases.UTK.Batchjob) demonstrates a strategy for running X-SCAPE batch jobs with Singularity on the [ISAAC Open Enclave](https://oit.utk.edu/hpsc/isaac-open/) at [University of Tennessee Knoxville](https://www.utk.edu/).  These instructions will likely require adaptation for other HPC systems or specific project requirements.
 
 ### Instructions to Run X-SCAPE Using a Docker Image with X-SCAPE preinstalled
-The standard method to install and run X-SCAPE involves using a Docker or Singularity image with only the software dependencies installed and not X-SCAPE itself.  X-SCAPE is then cloned and installed in a mounted host system directory from within the container.  This is ideal for X-SCAPE development.  However, if you only plan to run X-SCAPE, instructions to use a Docker image with the X-SCAPE preinstalled are provided [here](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation.Docker.Linux.Full).
+The standard method to install and run X-SCAPE involves using a Docker or Singularity image with only the software dependencies installed and not X-SCAPE itself.  X-SCAPE is then cloned and installed in a mounted host system directory from within the container.  This is ideal for X-SCAPE development.  However, if you only plan to run X-SCAPE, instructions to use a Docker image with X-SCAPE preinstalled are provided [here](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.Installation.Docker.Linux.Full).
 
 ### Manual Installation (not recommended)
 
