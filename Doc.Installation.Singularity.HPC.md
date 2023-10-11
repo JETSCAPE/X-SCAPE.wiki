@@ -52,3 +52,4 @@ Without leaving the Singularity container, run X-SCAPE passing in the *jetscape_
 ./runJetscape ../config/jetscape_user_PP19.xml
 ```
 
+Note that when using Singularity with external modules such as SMASH, some environment variables that specify directory paths such as SMASH_DIR might need to be updated with paths relevant to your system.  The default values provided in the image are intended for use with Docker on one's local machine and may differ with Singularity.  See the [external_packages README](https://github.com/JETSCAPE/X-SCAPE/tree/main/external_packages#readme) for details about which environment variables are needed and how to set them.
