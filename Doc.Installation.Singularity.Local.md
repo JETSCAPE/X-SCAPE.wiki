@@ -44,13 +44,13 @@ cd myX-SCAPE
 git clone https://github.com/JETSCAPE/X-SCAPE.git
 ```
 
-CD into the cloned repository.  Create a directory called build.  CD into the build directory and build X-SCAPE. Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
+CD into the cloned repository.  Create a directory called build.  CD into the build directory and build X-SCAPE.
 
 ```
 cd X-SCAPE
 mkdir build
 cd build
-cmake .. -DCMAKE_CXX_STANDARD=14
+cmake ..
 make -j4    # Builds using 4 cores; adapt as appropriate
 ```
 

@@ -20,12 +20,12 @@ To download the latest versions of `3DGlauber`, `MUSIC` and `iSS`, one can run t
     ./get_iSS.sh
 ```
 
-From the build folder, call cmake with the C++14 and `3DGlauber`, `MUSIC` and `iSS` flags:
+From the build folder, call cmake with the `3DGlauber`, `MUSIC` and `iSS` flags:
 
 ```bash
 mkdir build
 cd build
-cmake .. -DCMAKE_CXX_STANDARD=14 -DUSE_3DGlauber=ON -DUSE_MUSIC=ON -DUSE_ISS=ON
+cmake .. -DUSE_3DGlauber=ON -DUSE_MUSIC=ON -DUSE_ISS=ON
 make -j4   # Builds using 4 cores; adapt as appropriate
 ```
 

@@ -49,13 +49,12 @@ docker run -it -v D:\\jetscape-docker:/home/jetscape-user --name myJetscape jets
 You need to have CMAKE installed on your machine before building the JETSCAPE. Go to the
 https://cmake.org/install/ and download the CMake Windows installers.
  
-From inside the docker container, we can now build JETSCAPE. Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
-
+From inside the docker container, we can now build JETSCAPE.
 ```
 cd JETSCAPE
 mkdir build
 cd build
-cmake .. -DCMAKE_CXX_STANDARD=14
+cmake ..
 make -j4     # Builds using 4 cores; adapt as appropriate
 ```
 

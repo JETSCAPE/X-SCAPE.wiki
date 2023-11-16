@@ -11,10 +11,8 @@ Clone X-SCAPE:
 
 Build X-SCAPE:
 
-Note that C++14 or above is required: -DCMAKE_CXX_STANDARD=14
-
     cd X-SCAPE
     mkdir build
     cd build
-    cmake .. -DCMAKE_CXX_STANDARD=14
+    cmake ..
     make -j4     # Builds using 4 cores; adapt as appropriate
