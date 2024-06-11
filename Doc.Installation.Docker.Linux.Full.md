@@ -26,7 +26,7 @@ cd X-SCAPE/build
 
 ## Step 4: Run X-SCAPE
 ```
-./runJetscape ../config/jetscape_user_PP19.xml
+./runJetscape ../config/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
 ```
 After X-SCAPE runs, .dat files will be written to your build folder.
 

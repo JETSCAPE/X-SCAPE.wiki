@@ -7,7 +7,7 @@ This wiki page demonstrates a simple use-case that can be adapted according to y
 In this example, we will work with three files:  1) X-SCAPE's user XML file, 2) a Bash script, and 3) a job script.
 
 ### Modifying X-SCAPE's User XML File
-Shown here is the *jetscape_user_PP19.xml* file provided in the config folder of the X-SCAPE installation.  Modify the \<outputFilename> tag to include a path to where your generated data will be written.  Replace *your_user_id* with your user id.  *testOutputReplace* is a specific string of text we will search for in the subsequent bash script.   
+Shown here is the *jetscape_user_PP_1910.05481.xml* file provided in the config folder of the X-SCAPE installation.  Modify the \<outputFilename> tag to include a path to where your generated data will be written.  Replace *your_user_id* with your user id.  *testOutputReplace* is a specific string of text we will search for in the subsequent bash script.
 
 ```
 <?xml version="1.0"?>
@@ -57,7 +57,7 @@ Create the following BASH script *jetjob.<span>sh</span>* in your home directory
 
 mkdir -p /lustre/haven/user/your_user_id/${PBS_JOBID}
 
-cp ~/jetscape/JETSCAPE/config/jetscape_user_PP19.xml ~/jetscape/JETSCAPE/config/temp${PBS_JOBID}.xml
+cp ~/jetscape/JETSCAPE/config/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml ~/jetscape/JETSCAPE/config/temp${PBS_JOBID}.xml
 
 sed -i "s/testOutputReplace/out${PBS_JOBID}/" ~/jetscape/JETSCAPE/config/temp${PBS_JOBID}.xml
 

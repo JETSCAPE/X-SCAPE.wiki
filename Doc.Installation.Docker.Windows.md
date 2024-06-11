@@ -66,7 +66,7 @@ To test that everything is working, run an example to generate some pp events:
 
 ```
 cd X-SCAPE/build
-./runJetscape ../config/jetscape_user_PP19.xml
+./runJetscape ../config/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
 ```
 
 This should take a couple minutes to run, and will print out a variety of information to stdout. Once done, it will produce a HepMC file *test_out.hepmc* in the same directory -- success!
