@@ -8,7 +8,7 @@ This use-case applies to both JETSCAPE and X-SCAPE.  The repository names and br
 
 On many HPC clusters, the execution node (where the program runs) has access to your user account's home directory.  However, because the OSG is a distributed system, the execution nodes cannot directly access your home directory.  It is therefore necessary to *send* your compiled code to an execution node along with any input files.
 
-These first scripts **jetcomp.submit** and **jetcomp.sh** can be placed in your home directory and can be used to submit a job that that will clone JETSCAPE, compile it, and return the compiled code to be used in subsequent job submissions.
+These first scripts **jetcomp.submit** and **jetcomp.sh** can be placed in your home directory and can be used to submit a job that will clone JETSCAPE, compile it, and return the compiled code to be used in subsequent job submissions.
 
 #### jetcomp.submit
 ```
