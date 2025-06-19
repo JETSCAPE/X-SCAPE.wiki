@@ -22,7 +22,7 @@ You may have some of the following packages already installed on your system.
     brew install pythia
     ```
 
-    Activate your ROOT installation by adding the following line to your .bashrc: `. /usr/local/bin/thisroot.sh`
+    Activate your ROOT installation by adding the following line to your .bashrc: `. /opt/homebrew/bin/thisroot.sh`
 
     Note that brew installs python as dependencies of some of the above packages (namely, python3 with root6, and python2 with graph-tool)
 
@@ -39,5 +39,7 @@ You may have some of the following packages already installed on your system.
     The default path to install HepMC is `/usr/local/`, which should be automatically found by cmake.
 
 ***
+
+Users attempting a native MacOS installation might find it helpful to refer to our [GitHub Actions YAML](https://github.com/JETSCAPE/X-SCAPE/blob/XSCAPE-1.2-RC/.github/workflows/test-build-macos-native.yaml), which installs X-SCAPE natively on MacOS.
 
 If you encounter any problems, please post an [Issue](https://github.com/JETSCAPE/X-SCAPE/issues).
