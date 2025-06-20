@@ -24,6 +24,8 @@ You may have some of the following packages already installed on your system.
 
     Activate your ROOT installation by adding the following line to your .bashrc: `. /opt/homebrew/bin/thisroot.sh`
 
+    On Intel Macs, homebrew is found in `/usr/local` instead of `/opt`, so adjust the above command as needed.
+
     Note that brew installs python as dependencies of some of the above packages (namely, python3 with root6, and python2 with graph-tool)
 
 4. Download and install [HepMC >=3.1](http://hepmc.web.cern.ch/hepmc/)
