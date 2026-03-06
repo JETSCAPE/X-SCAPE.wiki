@@ -1,21 +1,19 @@
 The Docker image with X-SCAPE preinstalled is intended for users who would like to run X-SCAPE but do not intend to develop X-SCAPE.
 
-Note that this Docker image is currently being tested, and is therefore tagged *beta*.
-
 ## Instructions to run X-SCAPE using a Docker image with X-SCAPE preinstalled
 
 It is assumed that Docker is already installed on your Linux or WSL (Windows Subsystem for Linux) system, and a Linux terminal is running.
 
 ## Step 1: Pull the Docker Image
 ```
-docker pull jetscape/xscape_full:beta_v0.3
+docker pull jetscape/xscape_full:v2.1
 ```
 
 ## Step 2: Run a Container Based on the Image
 ```
 docker run -it -v ~/:/home/host --name myXscapeFull jetscape/xscape_full:v2.1
 ```
-The above command creates a container based on image *jetscape/xscape_full:beta_v2.1*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myXscapeFull*.
+The above command creates a container based on image *jetscape/xscape_full:v2.1*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myXscapeFull*.
 
 The command prompt will now indicate that you are inside the container.  Typing the **ls** command will show only the X-SCAPE folder. 
 
