@@ -1,3 +1,15 @@
+## X-SCAPE MacOS Prerequisites and Installation Instructions
+
+### Native Installation is not recommended. Please consider using our supported Docker installation method instead.
+
+## Current Instructions (for advanced users)
+
+If you do install X-SCAPE natively on MacOS, please refer to our [GitHub Actions YAML](https://github.com/JETSCAPE/X-SCAPE/blob/main/.github/workflows/test-build-macos-native.yaml), which demonstrates a native X-SCAPE build on MacOS.
+
+The instructions below are legacy instructions provided as a reference.
+
+## Legacy Instructions
+
 You may have some of the following packages already installed on your system.
 
 1. Install Xcode 11 from the App Store.
@@ -41,7 +53,5 @@ You may have some of the following packages already installed on your system.
     The default path to install HepMC is `/usr/local/`, which should be automatically found by cmake.
 
 ***
-
-Users attempting a native MacOS installation might find it helpful to refer to our [GitHub Actions YAML](https://github.com/JETSCAPE/X-SCAPE/blob/XSCAPE-1.2-RC/.github/workflows/test-build-macos-native.yaml), which installs X-SCAPE natively on MacOS.
 
 If you encounter any problems, please post an [Issue](https://github.com/JETSCAPE/X-SCAPE/issues).

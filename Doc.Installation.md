@@ -34,7 +34,7 @@ Please see the instructions [here](https://github.com/JETSCAPE/X-SCAPE/wiki/Doc.
 To run certain external software (MUSIC, CLVisc, SMASH), you will need to explicitly download them, 
 and you may need to re-run `cmake` with specific command-line options.
 Scripts to download and install the external packages are provided in `external_packages/`. 
-Please see [external packages](https://github.com/JETSCAPE/X-SCAPE/tree/master/external_packages) for full details.
+Please see [external packages](https://github.com/JETSCAPE/X-SCAPE/tree/main/external_packages) for full details.
 
 The available cmake options are:
 ```

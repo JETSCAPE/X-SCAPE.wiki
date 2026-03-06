@@ -1,3 +1,15 @@
+## X-SCAPE Linux Prerequisites and Installation Instructions
+
+### Native Installation is not recommended. Please consider using our supported Docker installation method instead.
+
+## Current Instructions (for advanced users)
+
+If you do install X-SCAPE natively on Linux, please refer to the Dockerfile [Dockerfile.xscape.alma](https://github.com/JETSCAPE/TEST-EXAMPLES/blob/jetscape-4.0.2/docker/full/Dockerfile.xscape.alma), which demonstrates a native Alma Linux build.
+
+The instructions below are legacy instructions provided as a reference.
+
+## Legacy Instructions
+
 These instructions apply to the Ubuntu distribution.  Installation on other distributions is possible with some modification to these instructions.
 
 You may have some of the following packages already installed on your system.
@@ -60,7 +72,7 @@ You may have some of the following packages already installed on your system.
 
 5. Set environmental variables (e.g. in your .bashrc) for cmake to know where things are (needed for SMASH)
     
-    First, set an environmental variable for your X-SCAPE location: `export JETSCAPE_DIR="/path/to/JETSCAPE"`
+    First, set an environmental variable for your X-SCAPE location: `export JETSCAPE_DIR="/path/to/X-SCAPE"`
     Then, set the following:
 
     ```

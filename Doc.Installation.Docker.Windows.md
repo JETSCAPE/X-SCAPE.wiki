@@ -26,7 +26,7 @@ After installing Docker on your local machine, sign up for a Docker ID [https://
 
 The docker container will contain only the pre-requisite environment to build X-SCAPE, but will not actually contain X-SCAPE itself. Rather, we will create a directory on our own machine with the X-SCAPE code, and share this directory with the docker container. This will allow us to build and run X-SCAPE inside the docker container, but to easily edit macros and access the output files on our own machine.
 
-1.	Make a directory on your machine (which will be shared with the docker container), and clone X-SCAPE into it. (You can use git command tool for convenience)
+1.	Make a directory on your machine (which will be shared with the docker container), and clone X-SCAPE into it. (You can use a git command tool for convenience)
 
 ```
 mkdir D:\jetscape-docker
@@ -46,10 +46,10 @@ docker run -it -v D:\\jetscape-docker:/home/jetscape-user --name myJetscape jets
 
 ### Installing CMAKE
 
-You need to have CMAKE installed on your machine before building X-SCAPE. Go to the
+You need to have CMAKE installed on your machine before building X-SCAPE. Go to
 https://cmake.org/install/ and download the CMake Windows installers.
  
-From inside the docker container, we can now build JETSCAPE.
+From inside the docker container, we can now build X-SCAPE.
 ```
 cd X-SCAPE
 mkdir build

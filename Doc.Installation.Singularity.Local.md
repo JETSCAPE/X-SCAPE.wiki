@@ -22,7 +22,7 @@ singularity --version
 
 ### Install X-SCAPE in a Singularity Container
 
-Create a Singularity container of X-SCAPE built from the Docker container available on Docker Hub.  Note that tags and container version numbers on Docker Hub (such as **stable** or **v1.4**) do not correspond to tags and version numbers of X-SCAPE.  The versioning on Docker Hub is different.  In most cases, use the **stable** version of the container.
+Create a Singularity container of X-SCAPE built from the Docker container available on Docker Hub.  Note that tags and container version numbers on Docker Hub (such as **v2.0**) do not correspond to tags and version numbers of X-SCAPE.  The versioning on Docker Hub is different.
 
 Using the --sandbox flag creates the X-SCAPE Singularity container as a writable directory.  The directory name chosen here is jetbox.  You can create any directory name you prefer.
 

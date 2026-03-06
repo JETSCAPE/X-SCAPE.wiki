@@ -13,9 +13,9 @@ docker pull jetscape/xscape_full:beta_v0.3
 
 ## Step 2: Run a Container Based on the Image
 ```
-docker run -it -v ~/:/home/host --name myXscapeFull jetscape/xscape_full:beta_v0.3
+docker run -it -v ~/:/home/host --name myXscapeFull jetscape/xscape_full:v2.1
 ```
-The above command creates a container based on image *jetscape/xscape_full:beta_v0.3*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myXscapeFull*.
+The above command creates a container based on image *jetscape/xscape_full:beta_v2.1*.  Your host system's home directory is mounted in the container at **home/host**.  The container is given the name *myXscapeFull*.
 
 The command prompt will now indicate that you are inside the container.  Typing the **ls** command will show only the X-SCAPE folder. 
 
