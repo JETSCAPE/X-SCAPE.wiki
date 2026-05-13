@@ -11,7 +11,7 @@ On many HPC clusters, the execution node (where the program runs) has access to 
 These first scripts **jetcomp.submit** and **jetcomp.sh** can be placed in your home directory and can be used to submit a job that will clone JETSCAPE, compile it, and return the compiled code to be used in subsequent job submissions.
 
 #### jetcomp.submit
-```
+```bash
 universe = vanilla
 executable = jetcomp.sh
 
@@ -53,7 +53,7 @@ queue 1
 
 * The line `OSDF_LOCATION = osdf:///ospool/apXX/data/your_osg_user_name` defines the location of your "public" folder.  The OSG requires large files (over 1GB) to be placed in your public folder instead of your private home directory.  More details about this can be found [here](https://portal.osg-htc.org/documentation/htc_workloads/managing_data/osdf/).
 
-  On the above line, change *your_osg_user_name* to your OSG user name, and change **XX** to the specific AP number that the OSG assigned to your login node.  You can move to your OSDF directory with `cd /ospool/apXX/data/your_osg_user_name/` and return to your home directory with `cd /home/your_osg_user_name`.
+  On the above line, change *your_osg_user_name* to your OSG user name, and change **XX** to the specific AP number that the OSG assigned to your login node.  You can move to your OSDF directory with `cd /ospool/apXX/data/your_osg_user_name/` and return to your home directory with `cd /home/your_osg_user_name`. Preset environment variables `$HOME` and `$DATA` may also be used to switch between the home directory and the OSDF directory.
 
 * The line `transfer_output_remaps = "JETSCAPE-EXE.tar.gz=$(OSDF_LOCATION)/JETSCAPE-EXE.tar.gz"` remaps the output file from being placed in your home directory to being placed in the public OSDF space.  If you expect your output file to be under 1GB, you can omit this `transfer_output_remaps` line and the file will be placed in your home directory.
 
@@ -68,7 +68,7 @@ queue 1
 * Check the status of your job with the command:  `condor_q`
 
 #### jetcomp.sh
-```
+```bash
 #!/bin/bash
 
 # clone the repository
@@ -116,7 +116,7 @@ echo "Archive of the JETSCAPE code created"
 Now that the JETSCAPE code has been compiled and placed in a tar archive, that tar archive can be passed as input to subsequent jobs.
 
 #### jetjob.submit
-```
+```bash
 universe = vanilla
 executable = jetjob.sh
 
@@ -160,8 +160,12 @@ queue 4
 
 * `queue 4` means that four instances of this submission will run with the same input parameters.  If you need each submission to have distinct input parameters, the OSG describes various approaches [here](https://portal.osg-htc.org/documentation/htc_workloads/submitting_workloads/submit-multiple-jobs/).
 
+* Submit this job to the scheduler from your home directory using this command:  `condor_submit jetjob.submit`
+
+* Check the status of your job with the command:  `condor_q`
+
 #### jetjob.sh
-```
+```bash
 #!/bin/bash
 
 # set the arguments from the submit file
@@ -185,10 +189,15 @@ echo "Output directory created"
 export SMASH_DIR="${_CONDOR_SCRATCH_DIR}/JETSCAPE/external_packages/smash/smash_code"
 export JETSCAPE_DIR="${_CONDOR_SCRATCH_DIR}/JETSCAPE"
 
+# Checkout Default-tunes Repository (for PP tune)
+cd ${_CONDOR_SCRATCH_DIR}
+echo "Cloning the Default-tunes repository..."
+git clone https://github.com/JETSCAPE/Default-tunes.git
+
 # run the job
 echo "Running the job..."
 cd ${_CONDOR_SCRATCH_DIR}/JETSCAPE/build
-./runJetscape ../config/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
+./runJetscape ${_CONDOR_SCRATCH_DIR}/Default-tunes/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
 echo "Job completed"
 
 # move files beginning with test_out to the test_out directory
@@ -208,11 +217,11 @@ rm -rf JETSCAPE
 echo "Clean up complete"
 ```
 
-* This is the bash script that was called from the **jetjob.submit** submission file. The work of this script is to extract the compiled JETSCAPE code, run JETSCAPE, and package the desired output files in a tar archive to be returned to the user at the end of the job.
+* This is the bash script that was called from the **jetjob.submit** submission file. The work of this script is to extract the compiled JETSCAPE code, clone the tunes repository which includes various input configurations, run JETSCAPE, and package the desired output files in a tar archive to be returned to the user at the end of the job.
 
 * Below we see the output files **test_out_final_state_hadrons.dat** and **test_out_final_state_partons.dat** returned to the home directory after the run successfully finishes.  **16595125_0** is a unique job id for this job.
 
-``` 
+```bash
 [my_osg_user_name@apXX ~]$ tar -tvf 16595125_0/test_out.tar.gz 
 drwxr-xr-x osgusers/domain users 0 2024-09-08 11:46 test_out/
 -rw-r--r-- osgusers/domain users 10720017 2024-09-08 11:46 test_out/test_out_final_state_hadrons.dat
@@ -224,7 +233,7 @@ drwxr-xr-x osgusers/domain users 0 2024-09-08 11:46 test_out/
 
 If the code you wish to compile is included in a private repository or not yet pushed, clone or otherwise transfer the source code into your OSG home directory.  There you can modify any of the source files before compiling.
 
-```
+```bash
 [my_osg_user_name@apXX JETSCAPE]$ ls
 activate_jetscape.csh  AUTHORS         cmakemodules  COPYING  examples           INSTALL.txt  JetScapeDoxy.conf  README.md
 activate_jetscape.sh   CMakeLists.txt  config        docker   external_packages  jail         README_LINUX.md    src
@@ -239,7 +248,7 @@ tar -czf JETSCAPE-ALT.tar.gz JETSCAPE
 ```
 
 #### jetcomp-alt.submit
-```
+```bash
 universe = vanilla
 executable = jetcomp-alt.sh
 
@@ -275,7 +284,7 @@ queue 1
 * The compiled code, also expected to be under 1GB, is returned to the home directory as **JETSCAPE-ALT-EXE.tar.gz**.  This archive can be passed to other job submissions to run JETSCAPE.
 
 #### jetcomp-alt.sh
-```
+```bash
 #!/bin/bash
 
 # extract tar archive
