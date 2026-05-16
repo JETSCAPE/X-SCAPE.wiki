@@ -319,4 +319,4 @@ tar -czf JETSCAPE-ALT-EXE.tar.gz JETSCAPE
 
 * **JETSCAPE-ALT-EXE.tar.gz**, which contains the compiled code, is returned to your home directory at the end of the job.
 
-* **jetcomp-alt.sh** doesn't include any of the external modules. If your code depends on the external modules, see the **jetcomp.sh** script from earlier in this document and ensure that environment variables and shared libraries are properly set.
+* **jetcomp-alt.sh** doesn't include any of the external modules. If your code depends on the external modules, see the above scripts from earlier in this document and ensure that environment variables and shared libraries are properly set.
