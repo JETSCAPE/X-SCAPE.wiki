@@ -189,6 +189,13 @@ echo "Output directory created"
 export SMASH_DIR="${_CONDOR_SCRATCH_DIR}/JETSCAPE/external_packages/smash/smash_code"
 export JETSCAPE_DIR="${_CONDOR_SCRATCH_DIR}/JETSCAPE"
 
+# if using certain external modules, directories that include shared library
+# files may need to be added to LD_LIBRARY_PATH. Adjust the find command for
+# either JETSCAPE or X-SCAPE, depending on which codebase you're using.
+# You may comment out these lines if not using external modules.
+ALL_LIB_PATHS=$(find "${_CONDOR_SCRATCH_DIR}/X-SCAPE" -name "*.so" -exec dirname {} \; | sort -u | tr '\n' ':')
+export LD_LIBRARY_PATH="${ALL_LIB_PATHS}${LD_LIBRARY_PATH}"
+
 # Checkout Default-tunes Repository (for PP tune)
 cd ${_CONDOR_SCRATCH_DIR}
 echo "Cloning the Default-tunes repository..."
@@ -311,3 +318,5 @@ tar -czf JETSCAPE-ALT-EXE.tar.gz JETSCAPE
 * With **jetcomp-alt.submit**, **jetcomp-alt.sh** and **JETSCAPE-ALT.tar.gz** in your home directory, the compile job can be submitted with the command:  `condor_submit jetcomp-alt.submit` and monitored with `condor_q`.
 
 * **JETSCAPE-ALT-EXE.tar.gz**, which contains the compiled code, is returned to your home directory at the end of the job.
+
+* **jetcomp-alt.sh** doesn't include any of the external modules. If your code depends on the external modules, see the **jetcomp.sh** script from earlier in this document and ensure that environment variables and shared libraries are properly set.
