@@ -181,8 +181,9 @@ rm JETSCAPE.tar.gz
 echo "JETSCAPE code extracted"
 
 # create a directory for the output
-echo "Creating a directory for the output..."
-mkdir ${_CONDOR_SCRATCH_DIR}/test_out
+OUT_DIR="${_CONDOR_SCRATCH_DIR}/test_out_${cluster_id}_${proc_id}"
+echo "Creating output directory ${OUT_DIR}..."
+mkdir -p "${OUT_DIR}"
 echo "Output directory created"
 
 # set the environment variables
@@ -207,16 +208,17 @@ cd ${_CONDOR_SCRATCH_DIR}/JETSCAPE/build
 ./runJetscape ${_CONDOR_SCRATCH_DIR}/Default-tunes/publications_config/arXiv_1910.05481/jetscape_user_PP_1910.05481.xml
 echo "Job completed"
 
-# move files beginning with test_out to the test_out directory
-echo "Moving output files..."
-mv test_out* ${_CONDOR_SCRATCH_DIR}/test_out/
+# move any files beginning with test_out into the per-job output directory
+echo "Moving output files into ${OUT_DIR}..."
+mv ${_CONDOR_SCRATCH_DIR}/X-SCAPE/build/test_out* "${OUT_DIR}/" 2>/dev/null || true
 echo "Output files moved"
 
-# archive the output directory
+# archive the per-job output directory using the cluster/proc ids
 echo "Archiving the output directory..."
 cd ${_CONDOR_SCRATCH_DIR}
-tar -czf test_out.tar.gz test_out/
-echo "Output directory archived"
+ARCHIVE_NAME="test_out_${cluster_id}_${proc_id}.tar.gz"
+tar -czf "${ARCHIVE_NAME}" "$(basename "${OUT_DIR}")"
+echo "Output directory archived as ${ARCHIVE_NAME}"
 
 # clean up
 echo "Cleaning up..."
