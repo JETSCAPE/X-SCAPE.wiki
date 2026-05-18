@@ -37,7 +37,7 @@ log = job_$(Cluster)_$(Process).log
 JobDurationCategory = "Medium"
 
 request_memory = 8.0GB
-request_disk = 4.0GB
+request_disk = 8.0GB
 request_cpus = 1
 
 queue 1
@@ -146,7 +146,7 @@ transfer_output_remaps = "test_out_$(ClusterId)_$(ProcId).tar.gz = $(ClusterId)_
 JobDurationCategory = "Medium"
 
 request_memory = 8.0GB
-request_disk = 4.0GB
+request_disk = 8.0GB
 request_cpus = 1
 
 queue 2
@@ -284,7 +284,7 @@ log = job_$(Cluster)_$(Process).log
 JobDurationCategory = "Medium"
 
 request_memory = 8.0GB
-request_disk = 4.0GB
+request_disk = 8.0GB
 request_cpus = 1
 
 queue 1
