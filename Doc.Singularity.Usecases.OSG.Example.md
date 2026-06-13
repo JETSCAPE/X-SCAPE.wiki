@@ -87,8 +87,27 @@ cd ${_CONDOR_SCRATCH_DIR}/X-SCAPE/external_packages
 ./get_music.sh
 ./get_iSS.sh
 ./get_freestream-milne.sh
-./get_smash.sh
 ./get_3dglauber.sh
+
+export SMASH_DIR="${_CONDOR_SCRATCH_DIR}/X-SCAPE/external_packages/smash/smash_code"
+echo $SMASH_DIR
+
+# Build SMASH for compatibility with instruction sets that run on
+# older OSG worker nodes without AVX2/FMA/BMI2 support.
+git clone --depth=1 https://github.com/smash-transport/smash.git --branch SMASH-3.2.2 smash/smash_code
+sed -i 's/-march=native/-march=x86-64-v2 -mtune=generic/g' smash/smash_code/CMakeLists.txt
+(
+cd smash/smash_code
+mkdir build
+cd build
+portable_arch_flags="-march=x86-64-v2 -mtune=generic"
+cmake .. \
+  -DPythia_CONFIG_EXECUTABLE="${PYTHIA8DIR}/bin/pythia8-config" \
+  -DCMAKE_C_FLAGS="${portable_arch_flags}" \
+  -DCMAKE_CXX_FLAGS="${portable_arch_flags}"
+make -j1 smash_shared
+)
+
 echo "External packages built"
 
 # build the X-SCAPE code
@@ -112,6 +131,7 @@ echo "Archive of the X-SCAPE code created"
 ```
 
 * This is the bash script that was called from the **jetcomp.submit** submission file.  The work of this script is to clone X-SCAPE, check out a desired branch, download the external packages, build X-SCAPE, and create a tar archive of the compiled code to be returned at the end of the job.
+* Note that the **get_smash.sh** script is not used in this example. When **get_smash.sh** is used during a typical installation, SMASH is built with compiler flags optimized for the architecture it is built on. Since the OSG maintains a distributed system of worker nodes with various instruction set compatibilities, we build SMASH in this example with flags set for increased portability.
 * This script can be modified to clone X-SCAPE or JETSCAPE or to checkout a different repository branch.
 
 ### Submitting a JETSCAPE or X-SCAPE Job on the OSG
